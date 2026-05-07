@@ -1,6 +1,7 @@
 package com.teracoffee.menu.controller;
 
 import com.teracoffee.menu.dto.MenuResponse;
+import com.teracoffee.menu.dto.PopularMenuResponse;
 import com.teracoffee.menu.service.MenuService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -19,5 +20,10 @@ public class MenuController {
     @GetMapping
     public List<MenuResponse> getMenus() {
         return menuService.getMenus();
+    }
+
+    @GetMapping("/popular")
+    public List<PopularMenuResponse> getPopularMenus() {
+        return menuService.getPopularMenus();
     }
 }
