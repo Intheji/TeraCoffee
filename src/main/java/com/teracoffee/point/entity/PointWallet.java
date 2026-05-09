@@ -1,5 +1,7 @@
 package com.teracoffee.point.entity;
 
+import com.teracoffee.global.exception.BusinessException;
+import com.teracoffee.global.exception.ErrorCode;
 import jakarta.persistence.*;
 import lombok.AccessLevel;
 import lombok.Getter;
@@ -33,7 +35,7 @@ public class PointWallet {
 
     public void charge(long amount) {
         if (amount <= 0) {
-            throw new IllegalArgumentException("충전 금액은 1 이상이어야 합니다.");
+            throw new BusinessException(ErrorCode.INVALID_INPUT);
         }
 
         this.balance += amount;
@@ -41,7 +43,7 @@ public class PointWallet {
 
     public void use(long amount) {
         if (amount <= 0) {
-            throw new IllegalArgumentException("사용 금액은 1 이상이어야 합니다.");
+            throw new BusinessException(ErrorCode.INSUFFICIENT_POINT);
         }
 
         if (this.balance < amount) {

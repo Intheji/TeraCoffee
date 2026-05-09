@@ -1,6 +1,8 @@
 package com.teracoffee.order.service;
 
 import com.teracoffee.event.outbox.service.OrderEventService;
+import com.teracoffee.global.exception.BusinessException;
+import com.teracoffee.global.exception.ErrorCode;
 import com.teracoffee.menu.entity.Menu;
 import com.teracoffee.menu.repository.MenuRepository;
 import com.teracoffee.order.dto.CreateOrderRequest;
@@ -28,10 +30,10 @@ public class OrderService {
     @Transactional
     public CreateOrderResponse createOrder(CreateOrderRequest request) {
         Menu menu = menuRepository.findByIdAndActiveTrue(request.menuId())
-                .orElseThrow(() -> new IllegalArgumentException("주문 가능한 메뉴를 찾을 수 없습니다."));
+                .orElseThrow(() -> new BusinessException(ErrorCode.MENU_NOT_FOUND));
 
         PointWallet wallet = pointWalletRepository.findByUserIdForUpdate(request.userId())
-                .orElseThrow(() -> new IllegalStateException("포인트 지갑을 찾을 수 없습니다."));
+                .orElseThrow(() -> new BusinessException(ErrorCode.POINT_WALLET_NOT_FOUND));
 
         wallet.use(menu.getPrice());
         pointHistoryRepository.save(PointHistory.use(wallet.getUserId(), menu.getPrice(), wallet.getBalance()));
