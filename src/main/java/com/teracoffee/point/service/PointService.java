@@ -1,5 +1,7 @@
 package com.teracoffee.point.service;
 
+import com.teracoffee.global.exception.BusinessException;
+import com.teracoffee.global.exception.ErrorCode;
 import com.teracoffee.point.dto.ChargePointRequest;
 import com.teracoffee.point.dto.ChargePointResponse;
 import com.teracoffee.point.entity.PointHistory;
@@ -26,7 +28,7 @@ public class PointService {
         pointWalletRepository.insertIfAbsent(request.userId());
 
         PointWallet wallet = pointWalletRepository.findByUserIdForUpdate(request.userId())
-                .orElseThrow(() -> new IllegalStateException("포인트 지갑을 찾을 수 없습니다."));
+                .orElseThrow(() -> new BusinessException(ErrorCode.POINT_WALLET_NOT_FOUND));
 
         wallet.charge(amount);
         pointHistoryRepository.save(PointHistory.charge(wallet.getUserId(), amount, wallet.getBalance()));

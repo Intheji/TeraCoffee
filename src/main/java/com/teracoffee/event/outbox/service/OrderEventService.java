@@ -2,6 +2,8 @@ package com.teracoffee.event.outbox.service;
 
 import com.teracoffee.event.outbox.entity.OrderOutbox;
 import com.teracoffee.event.outbox.repository.OrderOutboxRepository;
+import com.teracoffee.global.exception.BusinessException;
+import com.teracoffee.global.exception.ErrorCode;
 import com.teracoffee.order.dto.OrderEventPayload;
 import com.teracoffee.order.entity.Order;
 import lombok.RequiredArgsConstructor;
@@ -42,7 +44,7 @@ public class OrderEventService {
         try {
             return objectMapper.writeValueAsString(payload);
         } catch (JacksonException e) {
-            throw new IllegalStateException("주문 이벤트 payload 변환에 실패했습니다.", e);
+            throw new BusinessException(ErrorCode.EVENT_PAYLOAD_CONVERT_FAILED);
         }
     }
 }
