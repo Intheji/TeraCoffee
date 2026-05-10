@@ -10,6 +10,7 @@ public enum ErrorCode {
     INSUFFICIENT_POINT(HttpStatus.BAD_REQUEST, "INSUFFICIENT_POINT", "포인트 잔액이 부족합니다."),
     ORDER_EVENT_NOT_FOUND(HttpStatus.NOT_FOUND, "ORDER_EVENT_NOT_FOUND", "주문 이벤트를 찾을 수 없습니다."),
     EVENT_PAYLOAD_CONVERT_FAILED(HttpStatus.INTERNAL_SERVER_ERROR, "EVENT_PAYLOAD_CONVERT_FAILED", "주문 이벤트 payload 변환에 실패했습니다."),
+    ORDER_EVENT_SEND_FAILED(HttpStatus.INTERNAL_SERVER_ERROR, "ORDER_EVENT_SEND_FAILED", "주문 이벤트 전송에 실패했습니다."),
     INTERNAL_SERVER_ERROR(HttpStatus.INTERNAL_SERVER_ERROR, "INTERNAL_SERVER_ERROR", "서버 내부 오류가 발생했습니다.");
 
     private final HttpStatus status;
