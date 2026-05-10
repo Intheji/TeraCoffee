@@ -13,8 +13,9 @@ import java.util.List;
 
 public interface OrderRepository extends JpaRepository<Order, Long> {
 
+    // 최근 7일간 결제 완료된 주문만 집계해서 메뉴별로 주문 수를 계산
     @Query("""
-            select 
+            select
                 o.menuId as menuId,
                 o.menuName as name,
                 o.paymentAmount as price,
@@ -27,7 +28,7 @@ public interface OrderRepository extends JpaRepository<Order, Long> {
             """)
     List<PopularMenuProjection> findPopularMenus(
             @Param("status") OrderStatus status,
-            @Param("from")LocalDateTime from,
+            @Param("from") LocalDateTime from,
             Pageable pageable
     );
 }

@@ -24,6 +24,8 @@ public class OrderEventService {
 
     public void saveAndSendAfterCommit(Order order) {
         OrderEventPayload payload = OrderEventPayload.from(order);
+
+        // 주문 트랜잭션이랑 외부 전송 실패를 분리하기 위해서 먼저 outbox에 전송 대상을 저장
         OrderOutbox outbox = orderOutboxRepository.save(
                 OrderOutbox.pending(order.getId(), toJson(payload))
         );
@@ -32,6 +34,7 @@ public class OrderEventService {
             TransactionSynchronizationManager.registerSynchronization(new TransactionSynchronization() {
                 @Override
                 public void afterCommit() {
+                    // 주문 데이터가 커밋된 뒤에만 외부 데이터 쪽으로 전송
                     orderOutboxSender.send(outbox.getId());
                 }
             });

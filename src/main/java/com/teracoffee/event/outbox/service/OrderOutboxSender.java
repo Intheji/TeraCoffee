@@ -21,6 +21,7 @@ public class OrderOutboxSender {
     private final DataPlatformClient dataPlatformClient;
     private final ObjectMapper objectMapper;
 
+    // 외부에 전송 결과는 주문 트랜잭션이랑 분리해서 기록
     @Transactional(propagation = Propagation.REQUIRES_NEW)
     public void send(Long outboxId) {
         OrderOutbox outbox = orderOutboxRepository.findById(outboxId)
