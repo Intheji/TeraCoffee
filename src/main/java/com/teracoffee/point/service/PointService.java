@@ -12,8 +12,6 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.awt.*;
-
 @Service
 @RequiredArgsConstructor
 public class PointService {
@@ -25,14 +23,19 @@ public class PointService {
     public ChargePointResponse charge(ChargePointRequest request) {
         long amount = request.amount();
 
-        pointWalletRepository.insertIfAbsent(request.userId());
-
         PointWallet wallet = pointWalletRepository.findByUserIdForUpdate(request.userId())
-                .orElseThrow(() -> new BusinessException(ErrorCode.POINT_WALLET_NOT_FOUND));
+                .orElseGet(() -> createWalletAndLock(request.userId()));
 
         wallet.charge(amount);
         pointHistoryRepository.save(PointHistory.charge(wallet.getUserId(), amount, wallet.getBalance()));
 
         return ChargePointResponse.of(wallet, amount);
+    }
+
+    private PointWallet createWalletAndLock(String userId) {
+        pointWalletRepository.insertIfAbsent(userId);
+
+        return pointWalletRepository.findByUserIdForUpdate(userId)
+                .orElseThrow(() -> new BusinessException(ErrorCode.POINT_WALLET_NOT_FOUND));
     }
 }

@@ -47,7 +47,7 @@ public class PointWallet {
         }
 
         if (this.balance < amount) {
-            throw new IllegalStateException("포인트 잔액이 부족합니다.");
+            throw new BusinessException(ErrorCode.INSUFFICIENT_POINT);
         }
 
         this.balance -= amount;
