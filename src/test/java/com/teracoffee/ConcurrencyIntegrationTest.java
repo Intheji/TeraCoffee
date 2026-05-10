@@ -128,6 +128,7 @@ class ConcurrencyIntegrationTest extends IntegrationTestSupport {
             });
         }
 
+        // 모든 스레드를 같은 시점에 출발시켜서 실제 동시 요청 상황에 가깝게 검증
         assertThat(readyLatch.await(5, TimeUnit.SECONDS)).isTrue();
 
         startLatch.countDown();

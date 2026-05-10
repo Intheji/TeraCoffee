@@ -23,6 +23,7 @@ public class PointService {
     public ChargePointResponse charge(ChargePointRequest request) {
         long amount = request.amount();
 
+        // 이미 존재하는 지갑은 먼저 락으로 조회하고 없을 때만 생성해서 insert 경합 줄임
         PointWallet wallet = pointWalletRepository.findByUserIdForUpdate(request.userId())
                 .orElseGet(() -> createWalletAndLock(request.userId()));
 

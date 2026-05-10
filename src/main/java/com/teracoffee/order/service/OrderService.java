@@ -32,6 +32,7 @@ public class OrderService {
         Menu menu = menuRepository.findByIdAndActiveTrue(request.menuId())
                 .orElseThrow(() -> new BusinessException(ErrorCode.MENU_NOT_FOUND));
 
+        // 주문 결제는 잔액 조회랑 차감이 분리되면 정합성이 깨질 수 있으니까 지갑 row를 잠근 뒤에 처리
         PointWallet wallet = pointWalletRepository.findByUserIdForUpdate(request.userId())
                 .orElseThrow(() -> new BusinessException(ErrorCode.POINT_WALLET_NOT_FOUND));
 
